@@ -1,0 +1,269 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Closy • Hulubalang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8faf9;color:#162722;font:14px "Inter",Arial,sans-serif;--g:#00875e;--line:#e3eae6;--m:#687772}button,input,select,textarea,a{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a,.row,header,nav b,.brand,.split,.label{display:flex;align-items:center;gap:9px}button,a,select,input,textarea{background:white;border:1px solid #dce4df;padding:10px 13px;border-radius:9px;text-decoration:none;outline-color:var(--g);min-width:0}button,a{font-weight:600;font-size:13px;justify-content:center}button:hover,a:hover,tr:hover,.soft{background:#f1faf5}svg{display:block;flex:none}.primary{background:var(--g);color:white;border-color:var(--g);box-shadow:0 2px 3px #003a2014}.primary:hover{background:#006e4c}.ghost,nav button{background:none;border:none}.green{color:var(--g)}.red{color:#cd4939}aside{background:white;width:220px;position:fixed;inset:0 auto 0 0;border-right:1px solid var(--line);padding:0 15px;display:flex;flex-direction:column;z-index:3}.brand{height:72px;font-weight:750;letter-spacing:-1.4px;font-size:29px;padding-left:12px}.org{margin:15px 0 10px;border:1px solid var(--line);padding:11px;border-radius:11px;font-size:13px}small,.muted{color:var(--m);font-weight:400}small{display:block;font-size:12px;margin-top:5px}nav b{font-size:10px;letter-spacing:1.5px;color:#88948f;margin:26px 13px 11px}nav button{width:100%;justify-content:flex-start;color:#50615b;margin-bottom:5px;font-size:14px;font-weight:500;padding:13px;gap:13px}nav button.on,.on{background:#e1f6eb;color:#007a50;font-weight:600}nav button span{margin-left:auto;border-radius:6px;font-size:11px;background:#e3f7ed;color:var(--g);padding:3px 6px}.bottom{margin-top:auto;padding-bottom:20px}.profile{border-top:1px solid var(--line);padding:18px 6px 0;font-size:13px}.avatar,.ico{display:inline-grid;place-items:center;border-radius:50%;width:34px;height:34px;font-size:12px;font-weight:bold;flex:none}.ico{border-radius:10px}.wrap{margin-left:220px}header{height:70px;background:white;border-bottom:1px solid var(--line);padding:0 3%;font-weight:600}header .row{margin-left:auto}.toggle{background:#f1f4f2;padding:4px;border-radius:10px;gap:2px}.toggle button{padding:7px 12px;background:none;border:none;color:var(--m)}.toggle .active{background:white;color:var(--g);box-shadow:0 1px 4px #173e2722}.bell{position:relative}.bell:after{content:'';position:absolute;right:10px;top:8px;background:#eb6555;width:7px;height:7px;border:2px solid white;border-radius:50%}main{max-width:1580px;margin:auto;padding:29px 3% 60px}.split{justify-content:space-between}.actions{flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.9px}h2{font-size:17px;letter-spacing:-.35px}p{margin-top:7px;color:var(--m);line-height:1.45;font-size:13px}.cards,.graphs,.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-top:23px}.card{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 4px #12362304;min-width:0;padding:21px}.metric{position:relative;cursor:pointer;padding:18px 19px}.metric:hover{border-color:#86ceb3}.label{font-size:13px;color:#4b5b55;font-weight:500}.number{font-size:30px;font-weight:650;letter-spacing:-1px;margin:15px 0 7px}.spark{position:absolute;right:7%;width:37%;bottom:22px}.metric small{font-size:11px}.metric small b{font-size:12px;margin-right:4px}.graphs{grid-template-columns:1.85fr 1fr;margin-top:18px}.legend{font-size:12px;gap:17px;margin:15px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.chart{width:100%;height:203px;overflow:visible}.chart text{fill:#788680;font:11px Arial}.bar{display:flex;height:17px;gap:3px;border-radius:5px;overflow:hidden;margin:24px 0 19px}.status{display:grid;grid-template-columns:1fr 34px 49px;text-align:right;width:100%;padding:8px 0;border:none;font-weight:500}.status span:first-child{text-align:left}.section{margin-top:18px;padding:0;overflow:hidden}.pad{padding:18px 21px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}td,th{padding:13px 20px;border-top:1px solid #edf0ee}th{color:#687772;font-size:12px;font-weight:500;background:#f8faf9}tbody tr{cursor:pointer}.pill{font-weight:500;font-size:12px;padding:5px 9px;border-radius:7px;display:inline-flex;align-items:center}.tiny{padding:7px 10px;font-size:12px}.filters{flex-wrap:wrap;margin:21px 0 0}.filters input{flex:1;min-width:160px}.board{overflow:auto;grid-template-columns:repeat(6,245px)}.lane{background:#edf2ef;border-radius:14px;padding:12px}.tile{display:block;text-align:left;width:100%;padding:15px;margin-top:12px;line-height:1.5}dialog{margin:0 0 0 auto;border:none;height:100%;max-height:none;width:min(480px,100%);max-width:100%;padding:25px;color:inherit}dialog::backdrop{background:#09261c55}form{display:grid;gap:15px;margin:22px 0}label{display:grid;gap:7px;font-size:13px;font-weight:600}label>*{font-weight:400;width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.event{padding:13px;border-left:2px solid #8cdbb7;line-height:1.5;background:#f7faf8;margin:9px 0;overflow-wrap:anywhere}.mobile{display:none}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#114535;color:white;padding:13px 22px;border-radius:9px;z-index:5}#toast:empty{display:none}
+@media(max-width:1150px){aside{width:189px;padding:0 9px}.wrap{margin-left:189px}.card:not(.section){padding:16px}.cards,.graphs{gap:12px}.graphs{grid-template-columns:1.6fr 1fr}.label{font-size:12px}.spark{width:30%;bottom:39px}.metric small{font-size:10px}.ico{width:29px;height:29px}}
+@media(max-width:980px){aside{display:none}aside.open{display:flex;width:230px;box-shadow:0 0 0 100vw #002c2244}.wrap{margin:0}.mobile{display:flex}.cards{grid-template-columns:1fr 1fr}.spark{width:36%;bottom:23px}.label{font-size:13px}.graphs{grid-template-columns:1.35fr 1fr}}
+@media(max-width:710px){.graphs{grid-template-columns:1fr}.desktop{display:none}.title{align-items:start;flex-direction:column;gap:16px}main{padding:20px 14px}.actions{width:100%;justify-content:space-between}.metric{padding:12px!important}.metric .ico{height:25px;width:25px}.label{font-size:12px;gap:5px}.number{font-size:25px}.spark{bottom:34px;width:33%}.cards{margin-top:16px;gap:9px}header{height:60px;padding:0 6px;gap:1px}.toggle button{padding:8px}.pad{padding:14px}.pad h2{font-size:16px}.pad .ghost{padding:5px}.leads thead{display:none}.leads tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;border-top:1px solid var(--line);gap:9px}.leads td{border:none;padding:0;font-size:12px}.leads td:nth-child(even){text-align:right}.leads td:last-child{grid-column:2;grid-row:2/4;justify-self:end}.leads td:nth-child(4){grid-column:1;text-align:left}.leads td:nth-child(3){padding-left:0}.leads td:nth-child(3) .avatar{display:none}.filters select{max-width:48%}h1{font-size:24px}.actions button,.actions select{font-size:12px;padding:10px}.org{margin-top:0}nav b{margin-top:12px}nav button{padding:10px}aside{overflow:auto}}
+summary{cursor:pointer;color:var(--g);font-weight:600;font-size:13px}details[open]>summary{margin-bottom:14px}.stack{display:grid;gap:13px}.choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.choices button{flex:1;white-space:nowrap;padding:10px 8px;font-weight:500}.choices .picked{border-color:var(--g);background:#e7faf0;color:#00754b;font-weight:bold}.choices.grid{display:grid;grid-template-columns:1fr 1fr}.choices.grid button{justify-content:flex-start}.choices .dot{margin:0}.task{margin-top:15px}.task button{border-radius:99px}.task .on{border-color:#b6dfcc}.hint{background:#f1faf6;border-radius:10px;padding:13px;line-height:1.6;overflow-wrap:anywhere}dialog h2{overflow-wrap:anywhere}dialog form{gap:18px}dialog .primary{padding:13px}#err:empty,[hidden]{display:none!important}.mine td:nth-child(3),.mine th:nth-child(3){display:none}.quick{display:inline-flex;margin-top:6px;padding:0;font-size:13px;border:0;background:none}.quick:hover{text-decoration:underline}.choices input{max-width:100%}.tile{overflow-wrap:anywhere}.leads td:first-child b{white-space:normal;overflow-wrap:anywhere}.record{display:flex;flex-direction:column;align-items:start}.saved{font-weight:600}form label{min-width:0}
+@media(max-width:710px){.leads td:last-child{grid-column:1/-1;grid-row:auto;justify-self:stretch}.leads td:last-child button{flex:1;padding:10px}.leads td:nth-child(4){grid-column:2;grid-row:2;text-align:right}.mine td:nth-child(4){grid-column:1;text-align:left}.leads tr{grid-template-columns:minmax(0,1fr) auto}.leads td:nth-child(2){grid-column:2;grid-row:1}.leads td:first-child{min-width:0}.choices button{font-size:12px}dialog{padding:17px}.filters input{width:100%;flex:auto}.filters select{flex:1}.task{gap:6px}.task button{padding:9px;font-size:12px}.pad h2{font-size:14px}.pair{grid-template-columns:1fr}.choices.grid button{white-space:normal}}
+#entry:empty,.locked aside,.locked .wrap{display:none}#entry{min-height:100dvh;display:grid;place-items:center;padding:18px;background:linear-gradient(150deg,#effaf5,#fff 60%,#e8f7f1)}.login{width:min(415px,100%);padding:27px!important;box-shadow:0 14px 55px #0646320d}.login .brand{padding:0;height:40px}.login .toggle{margin-top:23px}.login button{flex:1}.login input,.login select{padding:12px;font-size:16px}.login .hint{font-size:13px}.profile{overflow-wrap:anywhere}#toast{max-width:92vw;overflow-wrap:anywhere}aside{overflow:auto}.bell:after{display:none}.bell.pending:after{display:block}@media(max-width:520px){header .row{gap:1px}header button{padding:7px;font-size:12px}header{font-size:12px}form input,form textarea{font-size:16px}}
+</style><body class="locked"><div id="entry"></div>
+<aside></aside><div class="wrap"><header></header><main></main></div><dialog></dialog><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),paths=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M21 21v-2a4 4 0 0 0-3-4',
+'M3 4h5v16H3z M11 4h3v11h-3z M17 4h4v7h-4z',
+'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5',
+'M4 20V10m7 10V4m7 16v-7',
+'M3 17h18c-5-4 1-13-9-13S8 13 3 17 M10 20q2 3 4 0M12 2v2',
+'M12 5v14M5 12h14','M5 12h14m-5-5 5 5-5 5','M5 5l14 14M5 19 19 5',
+'M3 21h18M5 21V4h10v17m0-12h5v12M9 8h2m-2 4h2m-2 4h2',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+'M3 12l6 6L21 6','M3 6h18M3 12h18M3 18h18',
+'M21 11.5a9 9 0 0 1-13 8.2L3 21l1.4-5A9 9 0 1 1 21 11.5 M9 8q-2 4 6 8l1-2-2-1-1 1-3-3 1-1z',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9.5 9a2.5 2.5 0 1 1 4 2L12 13v1m0 3h.01',
+'M3 16l6-6 4 4 8-9m-6 0h6v6',
+'M3 4h18v16H3z M9 4v16']
+const icon=(i,s=18)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=(d=0)=>new Date(Date.now()+28800000+d*86400000).toISOString().slice(0,10),fmt=x=>new Date(x+'T12:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short'}),stages=['Baru','Follow-up','Berminat','Janji temu','Dah tempah','Tak jadi'],colors=['#4085f5','#f5a524','#f46b4f','#9468ec','#08ae78','#95a39f'],pages=['Dashboard','Prospek','Pipeline','Follow-up','Prestasi pasukan'],venues=['Grandiose Event Hall','The Rindu','Casa Bonita','Raja Haji'],sources=['WhatsApp','Facebook Ads','TikTok','Instagram','Referral','Lain-lain']
+let today=date()
+let page=0,user='',days=7,pic='',status='',when='',q='',limit=15
+const active=r=>r.stage<4,mine=()=>db.filter(r=>!user||user===r.pic),between=(r,k=0)=>r.created>=date(1-days*(k+1))&&r.created<=date(-days*k),due=r=>active(r)&&r.due<=today,sort=(a,b)=>a.due.localeCompare(b.due),av=(n,c='#00875e')=>'<span class="avatar" style="color:'+c+';background:'+c+'18">'+esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span>',opts=(arr,v)=>arr.map(x=>'<option '+(v===x?'selected':'')+'>'+esc(x)+'</option>').join(''),pill=i=>'<span class="pill" style="color:'+['#2563c2','#9a6004','#cb4628','#7244c4','#007c52','#65716c'][i]+';background:'+colors[i]+'18"><i class="dot" style="background:'+colors[i]+'"></i>'+stages[i]+'</span>',money=v=>'RM '+Number(v).toLocaleString('en-US')
+function go(i,s='',w='',p=''){page=i;status=s;when=i===3&&!w?'Perlu tindakan':w;pic=p;q='';limit=15;render();scrollTo(0,0)}
+
+function render(){
+let a=mine(),todo=a.filter(due).sort(sort),cur=a.filter(r=>between(r)),old=a.filter(r=>between(r,1))
+$('aside').className=''
+$('aside').innerHTML=`<div class="brand"><svg width="34" height="35" viewBox="0 0 36 36"><path fill="#00ab70" d="M34 4H17C-3 4-4 33 17 33h11l6-10H17a4.5 4.5 0 0 1 0-9h11z"/><path fill="#075342" d="M18 16h14l-4 6H15z"/></svg>Closy<button class="mobile ghost" style="margin-left:auto" onclick="$('aside').className=''">${icon(8)}</button></div><div class="row org"><span class="ico on">${icon(9)}</span><div><b>Hulubalang</b><small>Melaka</small></div></div><nav><b>MENU UTAMA</b>${pages.map((n,i)=>user&&i===4?'':(i===4?'<b>ANALITIK</b>':'')+`<button class="${i===page?'on':''}" onclick="go(${i})">${icon(i,19)}${n}${i===3?'<span>'+todo.length+'</span>':''}</button>`).join('')}</nav><div class="bottom"><nav><button onclick="guide()">${icon(4)} Laporan & salinan</button></nav><div class="profile row">${av(account.name)}<div><b>${account.name}</b><small>${user?'Salesperson':'Owner'}</small></div></div></div>`
+$('header').innerHTML=`<button class="mobile ghost" onclick="$('aside').className='open'">${icon(12)}</button><span class="desktop muted">${icon(16)}</span><span class="desktop" style="color:#d0dad4;margin:0 8px">/</span>${pages[page]}<div class="row"><button class="tiny green soft" onclick="transfer()">Laporan</button><button class="tiny ghost" onclick="location.reload()">Keluar</button><button class="ghost bell ${todo.length?'pending':''}"  aria-label="Notifikasi" onclick="go(3,'','Perlu tindakan')">${icon(5,21)}</button><span class="desktop">${av(account.name)}</span></div>`
+$('main').innerHTML=`<div class="split title"><div><h1>${page?pages[page]:user?'Hai, '+user.split(' ')[0]+'!':'Ringkasan jualan'}</h1><p>${page?['','Tekan nama untuk lihat atau ubah maklumat.','Seret kad atau tekan nama untuk ubah status.','Tekan Kemas kini selepas hubungi prospek.','Tekan nama sales untuk lihat prospek mereka.'][page]:user?'Ini senarai orang yang perlu dihubungi.':'Tekan Laporan untuk import rekod pasukan.'}</p>${!page?`<button class="quick green" onclick="go(3,'','Perlu tindakan')">${todo.length} perlu dihubungi · ${todo.filter(r=>r.due<today).length} lewat ${icon(7,15)}</button>`:''}</div><div class="row actions">${user&&!page?'<button class="green soft" onclick="reportPanel()">'+icon(4,16)+'Export Report</button>':''}${!user&&[0,4].includes(page)?'<select aria-label="Tempoh" onchange="days=+this.value;render()">'+[7,14,30].map(d=>'<option value="'+d+'" '+(days===d?'selected':'')+'>'+d+' hari terakhir</option>').join('')+'</select>':''}<button class="primary" onclick="edit()">${icon(6)}Tambah prospek</button></div></div><div id="body"></div>`
+let b=$('#body')
+if(!page){if(!user)b.innerHTML=summary(cur,old)+graphs(cur,old)
+b.innerHTML+=`<div class="section card"><div class="split pad"><h2>Perlu dihubungi <span class="pill on">${todo.length}</span></h2><button class="ghost green" onclick="go(3,'','Perlu tindakan')">Lihat semua ${icon(7,15)}</button></div>${table(todo.slice(0,user?10:5))}</div>`
+if(user)b.innerHTML+='<details class="card section pad" style="padding:18px"><summary>Ringkasan saya · '+days+' hari terakhir</summary>'+summary(cur,old)+graphs(cur,old)+'</details>'
+}else if(page===4)b.innerHTML=team(cur)
+else{
+let tabs=['Perlu tindakan','Tertunggak','Hari ini','Akan datang']
+b.innerHTML=`${page===3?'<div class="row actions task">'+tabs.map((n,i)=>`<button class="${when===n?'on':''}" onclick="go(3,status,'${n}',pic)">${['Perlu hubungi','Lewat','Hari ini','Akan datang'][i]}</button>`).join('')+'</div>':''}
+<div class="filters row"><input type="search" value="${esc(q)}" placeholder="Cari nama atau telefon" oninput="q=this.value;limit=15;showRecords()">${!user?'<select aria-label="Pasukan" onchange="pic=this.value;showRecords()"><option value="">Semua sales</option>'+opts(staff,pic)+'</select>':''}${page!==2?'<select aria-label="Status prospek" onchange="setStageFilter(this.value)"><option value="">Semua status</option>'+opts(stages.slice(0,page===3?4:6),status)+'</select>':''}<button onclick="go(page)">Set semula</button></div><div id="list"></div>`;showRecords()}
+}
+function setStageFilter(n){status=n;showRecords()}
+const count=(rows,i)=>rows.filter(r=>r.stage===i).length
+function summary(a,b){
+return '<div class="cards">'+['Jumlah prospek','Prospek baru','Follow-up','Dah tempah'].map((n,i)=>{
+let k=[-1,0,1,4][i],v=i?count(a,k):a.length,w=i?count(b,k):b.length,c=['#00a971','#4285ef','#f29c19','#9261e8'][i],vals=Array.from({length:days},(_,j)=>a.filter(r=>r.created===date(j-days+1)&&(k===-1||k===r.stage)).length),d=vals.map((v,j)=>(j?'L':'M')+(100*j/(days-1))+' '+(38-34*v/Math.max(1,...vals))).join(' ')
+return `<div class="card metric" role="button" tabindex="0" onkeydown="if(event.key==='Enter')this.click()" onclick="go(1,stages[${k}]||'','Tempoh dipilih')"><div class="label"><span class="ico" style="color:${c};background:${c}16">${icon([1,6,10,11][i])}</span>${n}</div><div class="number">${v}</div><small><b class="${v>=w?'green':'red'}">${v>=w?'↗':'↘'} ${w?Math.abs(Math.round(100*(v-w)/w))+'%':v-w}</b> vs ${days} hari lalu</small><svg class="spark" viewBox="0 0 102 45"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}V45H0Z" fill="url(#g${i})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/></svg></div>`}).join('')+'</div>'}
+function graphs(a,b){
+let series=arr=>Array.from({length:days},(_,i)=>arr.filter(r=>r.created===date(i-days+1-(arr===b?days:0))).length),v=series(a),w=series(b),max=Math.max(4,Math.ceil(Math.max(...v,...w)/4)*4),x=i=>30+500*i/(days-1),y=t=>166-152*t/max,path=arr=>arr.map((t,i)=>i?'C'+(x(i)-240/(days-1))+' '+y(arr[i-1])+' '+(x(i)-260/(days-1))+' '+y(t)+' '+x(i)+' '+y(t):'M30 '+y(t)).join(' ')
+return `<div class="graphs"><div class="card"><div class="split"><h2>Trend prospek</h2><small>${fmt(date(1-days))} – ${fmt(today)}</small></div><div class="row legend muted"><span><i class="dot" style="background:#00ab72"></i>Tempoh ini</span><span>┄┄ &nbsp;Tempoh lepas</span></div>
+<svg class="chart" viewBox="0 0 560 202" preserveAspectRatio="none"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#00bc78" stop-opacity=".21"/><stop offset="1" stop-color="#00bc78" stop-opacity=".01"/></linearGradient></defs>${[0,1,2,3,4].map(i=>`<path d="M30 ${y(i*max/4)}h500" stroke="#e6ece9" stroke-dasharray="4 4"/><text y="${y(i*max/4)+4}" x="2">${i*max/4}</text>`).join('')}<path d="${path(v)}V166H30Z" fill="url(#area)"/><path d="${path(w)}" fill="none" stroke="#bfcac5" stroke-width="2" stroke-dasharray="5 5"/><path d="${path(v)}" fill="none" stroke="#00a56b" stroke-width="3"/>${v.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t)}" r="4" stroke="#00a56b" stroke-width="2" fill="white"><title>${fmt(date(i-days+1))} · ${t} prospek</title></circle>${i%Math.ceil(days/7)?'':'<text text-anchor="middle" y="193" x="'+x(i)+'">'+fmt(date(i-days+1))+'</text>'}`).join('')}</svg></div>
+<div class="card"><div class="split"><h2>Status prospek</h2><small>${a.length} jumlah</small></div><div class="bar">${colors.map((c,i)=>count(a,i)?'<div style="background:'+c+';flex:'+count(a,i)+'"></div>':'').join('')}</div>${stages.map((n,i)=>`<button class="status" onclick="go(1,stages[${i}],'Tempoh dipilih')"><span><i class="dot" style="background:${colors[i]}"></i>${n}</span><b>${count(a,i)}</b><span class="muted">${Math.round(count(a,i)*100/(a.length||1))}%</span></button>`).join('')}</div></div>`}
+function team(a){return '<div class="card section scroll"><table><thead><tr>'+['Salesperson','Prospek','Dah tempah','% tempahan','Lewat','Nilai tempahan'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+staff.map((n,i)=>{let l=a.filter(r=>r.pic===n),c=count(l,4);return `<tr onclick="go(1,'','Tempoh dipilih',staff[${i}])"><td class="row">${av(n,colors[i%6])}${esc(n)}</td><td>${l.length}</td><td>${c}</td><td>${Math.round(c*100/(l.length||1))}%</td><td class="red">${l.filter(r=>due(r)&&r.due<today).length}</td><td>${money(l.reduce((s,r)=>s+(r.stage===4?+r.value:0),0))}</td></tr>`}).join('')+'</tbody></table></div>'}
+function table(a){return a.length?`<div class="scroll"><table class="leads ${user?'mine':''}"><thead><tr><th>Prospek</th><th>Status</th><th>Salesperson</th><th>Follow-up</th><th>Tindakan</th></tr></thead><tbody>${a.map((r,i)=>`<tr onclick="edit(${r.id})"><td><div class="row">${av(r.name,colors[(i+4)%5])}<div><b>${esc(r.name)}</b><small>${esc(r.phone)}</small></div></div></td><td>${pill(r.stage)}</td><td>${esc(r.pic)}</td><td class="${active(r)&&r.due<today?'red':''}">${!active(r)?'Selesai':r.due===today?'Hari ini':fmt(r.due)+(r.due<today?' · Lewat':'')}</td><td><div class="row"><button class="tiny green soft" onclick="event.stopPropagation();wa(${r.id})">${icon(13,16)} WhatsApp</button><button class="tiny">Kemas kini</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="pad">Tiada prospek untuk pilihan ini.</p>'}
+function showRecords(){let a=mine().filter(r=>(!pic||pic===r.pic)&&(!status||status===stages[r.stage])&&(page!==3||active(r))&&(r.name+r.phone).toLowerCase().includes(q.toLowerCase())&&(!when||({'Perlu tindakan':due(r),'Tertunggak':due(r)&&r.due<today,'Hari ini':active(r)&&r.due===today,'Akan datang':active(r)&&r.due>today,'Tempoh dipilih':between(r)})[when]))
+if(page===3)a.sort(sort)
+$('#list').innerHTML=(when==='Tempoh dipilih'?'<p>'+days+' hari terakhir mengikut tarikh masuk</p>':'')+(page===2?'<div class="board">'+stages.map((n,i)=>`<div class="lane" ondragover="event.preventDefault()" ondrop="event.preventDefault();edit(+event.dataTransfer.getData('text'),${i})">${pill(i)} &nbsp; ${count(a,i)}${a.filter(r=>r.stage===i).map(r=>`<button class="tile" draggable="true" ondragstart="event.dataTransfer.setData('text','${r.id}')" onclick="edit(${r.id})">${esc(r.name)}<small>${esc(r.venue)}${r.pax?' · '+r.pax+' pax':''}</small><small>${esc(r.pic)} · ${active(r)?fmt(r.due):n}</small></button>`).join('')}</div>`).join('')+'</div>':`<div class="card section"><h2 class="pad">${a.length} prospek</h2>${table(a.slice(0,limit))}${a.length>limit?'<button class="ghost green pad" onclick="limit+=30;showRecords()">Papar lagi</button>':''}</div>`)}
+const dlg=$('dialog'),norm=s=>s.replace(/\D/g,'').replace(/^0/,'60')
+function modal(title,html){dlg.innerHTML='<div class="split"><h2>'+title+'</h2><button class="ghost" aria-label="Tutup" onclick="dlg.close()">'+icon(8)+'</button></div>'+html;if(!dlg.open)dlg.showModal()}
+function wa(id){let r=db.find(r=>r.id===id);modal('WhatsApp','<p>'+esc(r.name)+' · '+esc(r.phone)+'</p><div class="event">Teruskan ke WhatsApp untuk menulis mesej.</div>'+('<a class="primary" target="_blank" rel="noopener" href="https://wa.me/'+norm(r.phone)+'">Buka WhatsApp</a>')+'<br><button onclick="edit('+id+')">Kemas kini rekod</button>')}
+function edit(id,k){let prev=mine().find(r=>r.id===id),r=prev||{stage:0,pic:user||staff[0],due:today,log:[]}
+let field=(l,key,type='text',attr='')=>`<label>${l}<input name="${key}" type="${type}" value="${esc(r[key])}" ${attr}></label>`,sel=(l,key,values,v=r[key])=>`<label>${l}<select name="${key}">${opts(values,v)}</select></label>`
+let phase=k??r.stage
+let contact=field('Nama prospek','name','text','required maxlength="70" placeholder="Contoh Nur Aina"')+field('Nombor WhatsApp','phone','tel','required placeholder="012 345 6789"')
+let assign=user?'<input type="hidden" name="pic" value="'+esc(user)+'">':sel('Siapa yang urus?','pic',staff)
+let note='<label>Catatan (pilihan)<textarea name="note" rows="2" placeholder="Contoh, nak bincang dengan keluarga">'+esc(r.note)+'</textarea></label>'
+let phaseButtons=`<div><b>Apa perkembangan terbaru?</b><div class="choices grid">${stages.map((n,i)=>`<button type="button" data-phase="${i}"><i class="dot" style="background:${colors[i]}"></i>${n}</button>`).join('')}</div></div>`
+modal(prev?esc(r.name):'Tambah prospek',`${prev?'<p>'+esc(r.phone)+' · '+esc(r.pic)+'</p>':'<p>Prospek baru akan masuk dalam senarai hari ini.</p>'}
+<form><input type="hidden" name="stage">${prev?phaseButtons:contact+assign}
+<div id="next" ${prev?'':'hidden'}><b>Bila nak hubungi lagi?</b><div class="choices">${[0,1,3,-1].map((d,i)=>`<button type="button" data-day="${d}">${['Hari ini','Esok','3 hari lagi','Pilih tarikh'][i]}</button>`).join('')}</div><div id="pick" style="margin-top:9px">${field('Tarikh follow-up','due','date','required')}</div></div>
+<div id="won" hidden>${field('Nilai tempahan (RM)','value','number','min="0" step=".01" placeholder="Contoh 16900"')}</div>
+${prev&&user?'<label class="hint" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="contacted" style="width:19px;height:19px;accent-color:var(--g)">Saya dah follow-up</label>':''}
+${prev?note:''}
+<details><summary>${prev?'Ubah butiran prospek dan majlis':'Maklumat tambahan (pilihan)'}</summary><div class="stack">${prev?contact+assign:phaseButtons+note}
+${sel('Dapat prospek dari mana?','source',sources)}${sel('Dewan','venue',['Belum pasti',...venues])}${field('Tarikh majlis','wedding','date')}<div class="pair">${field('Jumlah tetamu','pax','number','min="1"')}<div id="val"></div></div></div></details>
+<div class="red" role="alert" id="err"></div><button class="primary" id="save">${prev?'Simpan perubahan':'Simpan prospek'}</button></form>
+${prev?'<details><summary>Sejarah follow-up</summary>'+r.log.map(x=>'<div class="event">'+esc(x)+'</div>').join('')+'<div class="event">'+fmt(r.created)+' · Prospek direkodkan</div></details>':''}`)
+let f=$('dialog form'),els=f.elements,buttons=[...f.querySelectorAll('[data-day]')],phases=[...f.querySelectorAll('[data-phase]')],valueField=$('#won label')
+function chooseDay(d){if(d>=0)els.due.value=date(d);$('#pick').hidden=d!==-1;buttons.forEach(b=>b.classList.toggle('picked',+b.dataset.day===d))}
+function choose(i){phase=i;els.stage.value=stages[i];phases.forEach(b=>b.classList.toggle('picked',+b.dataset.phase===i));els.due.disabled=i>3;$('#next').hidden=i>3||(!prev&&i===0);$('#won').hidden=i!==4;$(i===4?'#won':'#val').append(valueField);valueField.firstChild.textContent=i===4?'Nilai tempahan (RM)':'Harga pakej (RM)';els.note.parentElement.firstChild.textContent=i===5?'Kenapa tak jadi? (pilihan)':'Catatan (pilihan)';$('#save').textContent=!prev?'Simpan prospek':i===4?'Simpan tempahan':i===5?'Simpan dan tamatkan follow-up':'Simpan perubahan'}
+phases.forEach(b=>b.onclick=()=>choose(+b.dataset.phase));buttons.forEach(b=>b.onclick=()=>chooseDay(+b.dataset.day))
+choose(phase);chooseDay([0,1,3].find(d=>date(d)===r.due)??-1)
+if(prev&&r.due<today&&phase<4)chooseDay(0)
+f.oninvalid=e=>{let det=e.target.closest('details');if(det)det.open=true},f.addEventListener('invalid',f.oninvalid,true)
+f.onsubmit=async e=>{e.preventDefault();let t=Object.fromEntries(new FormData(f)),err=$('#err');t.name=t.name.trim();if(!t.name||!/^\+?[0-9 ()-]+$/.test(t.phone)||!/^\d{9,15}$/.test(norm(t.phone)))return err.textContent='Semak nama dan nombor telefon.';if(db.some(x=>x.id!==id&&norm(x.phone)===norm(t.phone)))return err.textContent='Nombor ini sudah direkodkan. Semak dengan owner.';
+let rec={...r,...t,id:id??(crypto.getRandomValues(new Uint32Array(2)).reduce((a,b)=>a*1048576+(b%1048576),0)||1),updated:Date.now(),created:r.created||today,stage:stages.indexOf(t.stage),log:[new Date().toLocaleString('ms-MY')+' · '+(account.name)+' · '+(prev?stages[r.stage]+' → ':'')+t.stage+' · '+t.pic+(t.due?' · Follow-up '+fmt(t.due):'')+' · '+t.note,...r.log]}
+if(user)trackWork(prev,rec,!!$('#contacted')?.checked,date())
+$('#save').disabled=true;try{await persist(prev?db.map(x=>x.id===id?rec:x):[rec,...db])}catch(e){$('#save').disabled=false;err.textContent=e.message.startsWith('Rekod berubah')?e.message:'Gagal simpan. Semak ruang storan pelayar.';return}dlg.close();if(!prev)go(0);else render();$('#toast').textContent=rec.name+' · '+t.stage+(t.due?' · Hubungi '+fmt(t.due):'');setTimeout(()=>$('#toast').textContent='',2400)}}
+let account,key,salt,slot,last,db=[],staff=[]
+const bytes=n=>crypto.getRandomValues(new Uint8Array(n)),enc=new TextEncoder(),dec=new TextDecoder()
+function b64(buf){let s='';for(let x of new Uint8Array(buf))s+=String.fromCharCode(x);return btoa(s)}
+const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+async function derive(pass,s){
+let p=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+return crypto.subtle.deriveKey({name:'PBKDF2',salt:unpack(s),iterations:600000,hash:'SHA-256'},p,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(data,k,s){let iv=bytes(12);let ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return JSON.stringify({closy:1,s,iv:b64(iv),ct:b64(ct)})}
+async function openBox(box,k){if(box.closy!==1)throw Error();return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(box.iv)},k,unpack(box.ct))))}
+async function persist(rows){
+let out=await seal({...account,rows},key,salt)
+if(localStorage.getItem(slot)!==last)throw Error('Rekod berubah di tab lain. Log masuk semula.')
+localStorage.setItem(slot,out);last=out;db=rows;staff=[...new Set([account.name,...db.map(r=>r.pic)])]
+}
+function login(sign=false){
+document.body.classList.add('locked')
+$('#entry').innerHTML=`<div class="card login"><div class="brand"><svg width="34" height="35" viewBox="0 0 36 36"><path fill="#00ab70" d="M34 4H17C-3 4-4 33 17 33h11l6-10H17a4.5 4.5 0 0 1 0-9h11z"/><path fill="#075342" d="M18 16h14l-4 6H15z"/></svg>Closy</div><p>Hulubalang Catering · Melaka</p><div class="row toggle"><button class="${sign?'':'active'}" onclick="login()">Log masuk</button><button class="${sign?'active':''}" onclick="login(true)">Daftar</button></div>
+<form><label>Nama pengguna<input name="who" required autocomplete="username" maxlength="40" placeholder="Contoh Aisyah Noor"></label>
+${sign?'<label>Peranan<select name="kind"><option>Sales</option><option>Owner</option></select></label>':''}
+<label>Kata laluan<input type="password" name="pass" required minlength="8" autocomplete="${sign?'new':'current'}-password" placeholder="Minimum 8 aksara"></label>
+<div class="red" role="alert" id="msg"></div><button class="primary">${sign?'Daftar dan masuk':'Log masuk'}</button></form>
+<div class="hint">Akaun dan rekod hanya ada dalam pelayar ini. Gunakan peranti yang sama. Simpan salinan sebelum padam data pelayar.</div>
+<p>${sign?'Pilih Owner untuk kumpul laporan pasukan. Setiap profil bermula kosong.':'Kali pertama di peranti ini? Tekan Daftar. Untuk pulihkan rekod, daftar dengan nama dan peranan asal, kemudian import salinan.'}</p></div>`
+$('form').onsubmit=async e=>{e.preventDefault();let f=e.target,who=f.elements.who.value.trim().replace(/ +/g,' '),pass=f.elements.pass.value,msg=$('#msg'),button=f.querySelector('button')
+if(!validName(who))return msg.textContent='Gunakan nama 2–40 aksara, huruf, nombor atau ruang.'
+if(!crypto.subtle)return msg.textContent='Buka laman dengan HTTPS.'
+button.disabled=true
+try{
+slot='closy.v3.'+who.toLowerCase();last=localStorage.getItem(slot)
+if(sign&&last)return msg.textContent='Nama ini sudah berdaftar dalam pelayar ini.'
+if(!sign&&!last)return msg.textContent='Profil belum wujud di sini. Daftar dahulu.'
+let box=last?JSON.parse(last):null
+salt=box?.s||b64(bytes(16));key=await derive(pass,salt)
+if(sign){account={name:who,kind:f.elements.kind.value};await persist([])}
+else{let {rows,...meta}=await openBox(box,key);account=meta;db=rows;staff=[...new Set([account.name,...db.map(r=>r.pic)])]}
+user=account.kind==='Sales'?account.name:'';$('#entry').innerHTML='';document.body.classList.remove('locked');go(0)
+}catch(err){msg.textContent=sign?'Gagal menyimpan. Semak ruang pelayar.':'Semak kata laluan dan akses storan pelayar.'}finally{button.disabled=false}}
+}
+function validName(n){return typeof n==='string'&&/^[\p{L}\p{M}\d ._'-]{2,40}$/u.test(n)}
+// Catat tindakan sebenar semasa simpan. Tarikh janji susulan bukan bukti panggilan.
+function trackWork(before,after,confirmed,day){
+ const list=Array.isArray(before?.activity)?before.activity.slice():[]
+ if(confirmed) after.log[0]+=' · Sudah follow-up'
+ list.push({day,follow:!!confirmed,edit:!!before,stage:after.stage,changed:before?.stage!==after.stage,amount:Number(after.value)||0})
+ after.activity=list
+}
+function reportRange(period,now=date()){
+ const ref=new Date(now+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10)
+ const shift=n=>iso(new Date(+ref+n*86400000))
+ const mon=-(ref.getUTCDay()+6)%7
+ const month=n=>iso(new Date(Date.UTC(ref.getUTCFullYear(),ref.getUTCMonth()+n,1)))
+ return ({week:[shift(mon),now],previous:[shift(mon-7),shift(mon-1)],month:[month(0),now],last:[month(-1),iso(new Date(Date.parse(month(0))-86400000))],seven:[shift(-6),now],thirty:[shift(-29),now]})[period]
+}
+function workStats(rows,start,end){
+ const inside=d=>d>=start&&d<=end
+ let points=new Map()
+ for(let d=Date.parse(start);d<=Date.parse(end);d+=86400000)points.set(new Date(d).toISOString().slice(0,10),{leads:0,calls:0})
+ let s={points,leads:0,calls:0,people:0,edits:0,meet:0,won:0,lost:0,hot:0,amount:0,legacy:false}
+ for(let r of rows){
+  if(inside(r.created)){s.leads++;points.get(r.created).leads++}
+  let events=Array.isArray(r.activity)?r.activity.filter(e=>e&&points.has(e.day)):[]
+  if(r.created<=end&&(!Array.isArray(r.activity)||r.activity.length<r.log.length))s.legacy=true
+  let calls=events.filter(e=>e.follow===true)
+  s.calls+=calls.length
+  if(calls.length)s.people++
+  for(let e of calls)points.get(e.day).calls++
+  s.edits+=events.filter(e=>e.edit).length
+  let reached=n=>events.some(e=>e.changed&&e.stage===n)
+  if(reached(2))s.hot++
+  if(reached(3))s.meet++
+  let final=events.at(-1)
+  if(reached(4)&&final.stage===4){s.won++;s.amount+=Number(final.amount)||0}
+  if(reached(5)&&final.stage===5)s.lost++
+ }
+ return s
+}
+function reportPanel(){
+ if(!user)return
+ modal('Export Report',`<p>Ringkasan kerja ${esc(user)} tanpa nama atau nombor pelanggan.</p>
+ <label style="margin:16px 0">Tempoh laporan<select id="period" onchange="drawReport()"><option value="week">Minggu ini (Isnin hingga hari ini)</option><option value="previous">Minggu lepas</option><option value="month">Bulan ini hingga hari ini</option><option value="last">Bulan lepas</option><option value="seven">7 hari terakhir</option><option value="thirty">30 hari terakhir</option></select></label>
+ <canvas id="sheet" width="1080" height="1350" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></canvas>
+ <p id="reportText" aria-live="polite"></p>
+ <button class="primary" style="width:100%;margin:14px 0" onclick="savePNG()">Muat turun gambar (PNG)</button>
+ <div class="hint">Selepas hubungi prospek, tandakan “Saya dah follow-up” sebelum simpan. Menukar tarikh sahaja tidak dikira sebagai follow-up.</div>`)
+ dlg.scrollTop=0;drawReport()
+}
+function drawReport(){
+ const period=$('#period').value,[start,end]=reportRange(period),s=workStats(mine(),start,end)
+ const canvas=$('#sheet'),c=canvas.getContext('2d'),green='#00865d',ink='#102f26',mute='#536d65',blue='#467ae8'
+ const box=(x,y,w,h,r,color)=>{c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ function label(v,x,y,size=26,color=ink,weight=500,w=930,align='left'){
+  c.fillStyle=color;c.textAlign=align;c.font=weight+' '+size+'px Arial, sans-serif'
+  c.fillText(String(v),x,y,w)
+ }
+ const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+ const weekly=['week','previous','seven'].includes(period)
+ const heading=weekly?'Laporan mingguan':period==='thirty'?'Laporan 30 hari':'Laporan bulanan'
+ const span=nice(start)+' – '+nice(end)
+ canvas.dataset.filename='Closy-'+user.replaceAll(' ','-')+'-'+start+'_'+end+'.png'
+ c.fillStyle='#f4f8f6';c.fillRect(0,0,1080,1350)
+ box(0,0,1080,264,0,'#074938')
+ label('Closy',54,67,44,'#ffffff',700)
+ label('HULUBALANG  /  MELAKA',1026,62,23,'#a7ecd1',700,690,'right')
+ label(heading,54,143,55,'white',700)
+ label(user,54,206,32,'#cefae7',600,440)
+ label(span,1026,206,27,'#cefae7',500,514,'right')
+ ;[['Prospek baru',s.leads,green],['Jumlah follow-up',s.calls,blue],['Prospek dihubungi',s.people,ink],['Kemas kini rekod',s.edits,ink]].forEach(([name,v,color],i)=>{
+  let x=52+i%2*498,y=294+Math.floor(i/2)*166
+  box(x,y,478,146,20,'white');label(name,x+28,y+46,28,mute,500);label(v,x+28,y+116,57,color,700,410)
+ })
+ box(52,632,976,313,20,'white')
+ label('Aktiviti harian',80,685,31,ink,700)
+ box(529,665,17,17,5,green);label('Prospek baru',555,682,24,mute)
+ box(769,665,17,17,5,blue);label('Follow-up',795,682,24,mute)
+ const data=[...s.points],peak=Math.max(1,...data.flatMap(([d,v])=>[v.leads,v.calls])),step=866/data.length
+ ;[0,.5,1].forEach(t=>{if(t===.5&&peak%2)return;box(125,877-t*145,866,2,0,'#e3ebe7');label(peak*t,112,885-t*145,21,mute,400,48,'right')})
+ data.forEach(([d,v],i)=>{
+  let x=125+(i+.5)*step,bw=Math.min(32,step*.36)
+  ;[v.leads,v.calls].forEach((n,j)=>{if(n)box(x+(j?1:-bw-1),877-145*n/peak,bw,145*n/peak,3,j?blue:green)})
+  if(data.length<=8||i%Math.ceil(data.length/7)===0)label(Number(d.slice(-2))+'/'+Number(d.slice(5,7)),x,919,20,mute,500,86,'center')
+ })
+ box(52,971,976,235,20,'white')
+ label('Hasil dalam tempoh ini',80,1023,31,ink,700)
+ ;[['Berminat',s.hot],['Janji temu',s.meet],['Dah tempah',s.won],['Tak jadi',s.lost]].forEach(([n,v],i)=>{
+  label(n,80+i*230,1075,25,mute);label(v,80+i*230,1122,37,ink,700,200)
+ })
+ box(80,1140,916,2,0,'#e3ebe7');label('Nilai tempahan',80,1183,28,ink,600)
+ label('RM '+s.amount.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),995,1184,32,green,700,575,'right')
+ label('Follow-up dikira apabila ditanda. Seorang prospek boleh dihubungi berkali-kali.',55,1260,24,mute,500,965)
+ label(s.legacy?'Aktiviti sebelum fungsi laporan dipasang tidak dikira kecuali prospek baru.':'Sumber rekod dalam pelayar ini  •  Waktu Malaysia',55,1304,23,mute,500,965)
+ $('#reportText').textContent=s.leads+' prospek baru · '+s.calls+' follow-up · '+s.won+' tempahan'
+}
+function savePNG(){
+ const canvas=$('#sheet'),filename=canvas.dataset.filename
+ canvas.toBlob(blob=>{
+  if(!blob){$('#reportText').textContent='Gagal menjana PNG. Cuba semula.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ },'image/png')
+}
+
+function guide(){transfer()}
+function transfer(){
+modal('Laporan pasukan',`<p>Rekod dalam pelayar ini · ${db.length} prospek</p>
+<div class="event">${user?'Muat turun laporan dan hantar fail kepada owner.':'Import laporan setiap staff untuk kemas kini dashboard.'} Rekod baharu akan ditambah dan versi lama tidak akan menimpa versi terkini.</div>
+<form id="share"><label>Kata laluan fail<input type="password" minlength="8" required autocomplete="off" placeholder="Minimum 8 aksara"></label><small>Guna kata laluan fail yang berbeza daripada kata laluan akaun. Beri kepada penerima melalui saluran berasingan.</small>
+<button class="primary">Muat turun ${user?'laporan':'salinan'}</button><hr style="border:0;border-top:1px solid #ddd;width:100%">
+<label>Pilih fail laporan atau salinan<input type="file" accept=".closy,.json"></label>
+<button value="import">Import fail</button><div id="result" role="status"></div></form>`)
+$('#share').onsubmit=async e=>{e.preventDefault();let b=e.submitter,f=e.target,pass=f.querySelector('[type=password]').value,file=f.querySelector('[type=file]').files[0],msg=$('#result');msg.textContent='Sedang diproses…';b.disabled=true
+try{if(b.value==='import'){
+if(!file||file.size>12000000)return msg.textContent='Pilih fail Closy di bawah 12 MB.'
+let box=JSON.parse(await file.text()),data=await openBox(box,await derive(pass,box.s))
+let merged=mergeReport(db,data,user)
+if(!confirm('Import laporan '+data.name+' dengan '+data.rows.length+' rekod?'))return msg.textContent='Dibatalkan.'
+await persist(merged);dlg.close();go(0);notify('Import selesai · '+db.length+' prospek')
+}else{
+let s=b64(bytes(16)),out=await seal({...account,rows:db},await derive(pass,s),s),a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([out],{type:'application/octet-stream'}));a.download='Closy-'+account.name+'-'+date()+'.closy';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);msg.textContent='Semak folder muat turun. Simpan fail dan kata laluan secara berasingan.'
+}}catch(err){msg.textContent=err.message.startsWith('Rekod berubah')?err.message:'Import atau simpan gagal. Semak ruang, fail dan kata laluan. Sales hanya boleh pulihkan laporan sendiri.'}finally{b.disabled=false}}
+}
+function mergeReport(rows,data,person){
+if(!validName(data.name)||!Array.isArray(data.rows)||person&&(data.kind!=='Sales'||person!==data.name))throw Error()
+let m=new Map(rows.map(r=>[r.id,r]))
+for(let r of data.rows){
+if(!Number.isSafeInteger(r.id)||r.id<1||!validName(r.pic)||(person&&r.pic!==person)||!Number.isInteger(r.stage)||!stages[r.stage]||!Array.isArray(r.log)||!['name','note','phone','created','due','venue','source','pax','value','wedding'].every(k=>typeof r[k]==='string')||!/^\+?[\d ()-]+$/.test(r.phone)||!/^\d*$/.test(r.pax)||!Number.isFinite(+r.value)||!Number.isSafeInteger(r.updated)||![r.created,r.due].every(d=>/^\d{4}-\d\d-\d\d$/.test(d)))throw Error()
+let old=m.get(r.id);if(!old||old.updated<r.updated)m.set(r.id,r)
+}return [...m.values()].sort((a,b)=>b.updated-a.updated)}
+function notify(t){$('#toast').textContent=t;setTimeout(()=>$('#toast').textContent='',3300)}
+login()
+setInterval(()=>{if(today!==date()&&!dlg.open&&account){today=date();render()}},30000)
+</script></body></html>
