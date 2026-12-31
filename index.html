@@ -95,8 +95,8 @@ f.oninvalid=e=>{let det=e.target.closest('details');if(det)det.open=true},f.addE
 f.onsubmit=async e=>{e.preventDefault();let t=Object.fromEntries(new FormData(f)),err=$('#err');t.name=t.name.trim();if(!t.name||!/^\+?[0-9 ()-]+$/.test(t.phone)||!/^\d{9,15}$/.test(norm(t.phone)))return err.textContent='Semak nama dan nombor telefon.';if(db.some(x=>x.id!==id&&norm(x.phone)===norm(t.phone)))return err.textContent='Nombor ini sudah direkodkan. Semak dengan owner.';
 let rec={...r,...t,id:id??(crypto.getRandomValues(new Uint32Array(2)).reduce((a,b)=>a*1048576+(b%1048576),0)||1),updated:Date.now(),created:r.created||today,stage:stages.indexOf(t.stage),log:[new Date().toLocaleString('ms-MY')+' · '+(account.name)+' · '+(prev?stages[r.stage]+' → ':'')+t.stage+' · '+t.pic+(t.due?' · Follow-up '+fmt(t.due):'')+' · '+t.note,...r.log]}
 if(user)trackWork(prev,rec,!!$('#contacted')?.checked,date())
-$('#save').disabled=true;try{await persist(prev?db.map(x=>x.id===id?rec:x):[rec,...db])}catch(e){$('#save').disabled=false;err.textContent=e.message.startsWith('Rekod berubah')?e.message:'Gagal simpan. Semak ruang storan pelayar.';return}dlg.close();if(!prev)go(0);else render();$('#toast').textContent=rec.name+' · '+t.stage+(t.due?' · Hubungi '+fmt(t.due):'');setTimeout(()=>$('#toast').textContent='',2400)}}
-let account,key,salt,slot,last,db=[],staff=[]
+$('#save').disabled=true;try{await persist(prev?db.map(x=>x.id===id?rec:x):[rec,...db])}catch(e){$('#save').disabled=false;err.textContent=e.message.startsWith('Rekod berubah')?e.message:'Gagal simpan. Semak internet atau log masuk semula.';return}dlg.close();if(!prev)go(0);else render();$('#toast').textContent=rec.name+' · '+t.stage+(t.due?' · Hubungi '+fmt(t.due):'');setTimeout(()=>$('#toast').textContent='',2400)}}
+let account,db=[],staff=[]
 const bytes=n=>crypto.getRandomValues(new Uint8Array(n)),enc=new TextEncoder(),dec=new TextDecoder()
 function b64(buf){let s='';for(let x of new Uint8Array(buf))s+=String.fromCharCode(x);return btoa(s)}
 const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
@@ -105,34 +105,83 @@ let p=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deri
 return crypto.subtle.deriveKey({name:'PBKDF2',salt:unpack(s),iterations:600000,hash:'SHA-256'},p,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(data,k,s){let iv=bytes(12);let ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return JSON.stringify({closy:1,s,iv:b64(iv),ct:b64(ct)})}
 async function openBox(box,k){if(box.closy!==1)throw Error();return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(box.iv)},k,unpack(box.ct))))}
+const endpoint='https://rwcazrvzpclxnaklcejh.supabase.co',pub='sb_publishable_vb0iwmWcjuULsAcK4IcMTQ_-5AWni-e'
+let session,refreshing,version=-1,saving=false,offline=false
+async function post(path,data,token){
+ const res=await fetch(endpoint+path,{method:'POST',headers:{apikey:pub,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)})
+ const value=await res.json()
+ if(!res.ok)throw Error(value?.message==='Conflict'?'Rekod berubah di peranti lain. Tutup borang dan buka semula selepas sync.':String(res.status))
+ return value
+}
+async function sync(changes=[]){
+ if(!session?.access_token)throw Error('401')
+ if(Date.now()/1000>session.expires_at-90){
+ refreshing??=post('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}).finally(()=>refreshing=null)
+ session=await refreshing
+ }
+ return post('/rest/v1/rpc/closy_sync',{since:version,changes},session.access_token)
+}
+function applyCloud(data){
+ const profile={name:data.name,kind:data.kind}
+ const rows=mergeReport([],{...profile,rows:data.rows},profile.kind==='Sales'?profile.name:'')
+ account=profile;version=data.version;db=rows;staff=[...new Set([account.name,...db.map(r=>r.pic)])]
+}
 async function persist(rows){
-let out=await seal({...account,rows},key,salt)
-if(localStorage.getItem(slot)!==last)throw Error('Rekod berubah di tab lain. Log masuk semula.')
-localStorage.setItem(slot,out);last=out;db=rows;staff=[...new Set([account.name,...db.map(r=>r.pic)])]
+ const old=new Map(db.map(x=>[x.id,x]))
+ const changes=rows.filter(x=>old.get(x.id)!==x)
+ if(!changes.length)return
+ saving=true
+ try{applyCloud(await sync(changes))}finally{saving=false}
+}
+async function poll(){
+ try{
+ if(document.hidden||dlg.open||saving)return
+ const start=version,data=await sync()
+ if(offline){notify('Sambungan pulih');offline=false}
+ if(data&&start===version&&!dlg.open&&!saving){applyCloud(data);render()}
+ }catch(e){if(!offline)notify('Sync gagal. Semak internet atau log masuk semula.');offline=true}
+ finally{setTimeout(poll,6000)}
 }
 function login(sign=false){
 document.body.classList.add('locked')
 $('#entry').innerHTML=`<div class="card login"><div class="brand"><svg width="34" height="35" viewBox="0 0 36 36"><path fill="#00ab70" d="M34 4H17C-3 4-4 33 17 33h11l6-10H17a4.5 4.5 0 0 1 0-9h11z"/><path fill="#075342" d="M18 16h14l-4 6H15z"/></svg>Closy</div><p>Hulubalang Catering · Melaka</p><div class="row toggle"><button class="${sign?'':'active'}" onclick="login()">Log masuk</button><button class="${sign?'active':''}" onclick="login(true)">Daftar</button></div>
 <form><label>Nama pengguna<input name="who" required autocomplete="username" maxlength="40" placeholder="Contoh Aisyah Noor"></label>
-${sign?'<label>Peranan<select name="kind"><option>Sales</option><option>Owner</option></select></label>':''}
+${sign?'<label>Peranan<select name="kind"><option>Sales</option><option>Owner</option></select></label><label>Kod jemputan<input type="password" name="invite" autocomplete="off" required></label>':''}
 <label>Kata laluan<input type="password" name="pass" required minlength="8" autocomplete="${sign?'new':'current'}-password" placeholder="Minimum 8 aksara"></label>
 <div class="red" role="alert" id="msg"></div><button class="primary">${sign?'Daftar dan masuk':'Log masuk'}</button></form>
-<div class="hint">Akaun dan rekod hanya ada dalam pelayar ini. Gunakan peranti yang sama. Simpan salinan sebelum padam data pelayar.</div>
-<p>${sign?'Pilih Owner untuk kumpul laporan pasukan. Setiap profil bermula kosong.':'Kali pertama di peranti ini? Tekan Daftar. Untuk pulihkan rekod, daftar dengan nama dan peranan asal, kemudian import salinan.'}</p></div>`
+<div class="hint">Gunakan akaun yang sama pada semua peranti. Sambungan internet diperlukan.</div>
+<p>${sign?'Gunakan kod jemputan mengikut peranan.':'Pengguna lama perlu daftar sekali di peranti asal dengan nama, peranan dan kata laluan asal.'}</p></div>`
 $('form').onsubmit=async e=>{e.preventDefault();let f=e.target,who=f.elements.who.value.trim().replace(/ +/g,' '),pass=f.elements.pass.value,msg=$('#msg'),button=f.querySelector('button')
 if(!validName(who))return msg.textContent='Gunakan nama 2–40 aksara, huruf, nombor atau ruang.'
 if(!crypto.subtle)return msg.textContent='Buka laman dengan HTTPS.'
 button.disabled=true
 try{
-slot='closy.v3.'+who.toLowerCase();last=localStorage.getItem(slot)
-if(sign&&last)return msg.textContent='Nama ini sudah berdaftar dalam pelayar ini.'
-if(!sign&&!last)return msg.textContent='Profil belum wujud di sini. Daftar dahulu.'
-let box=last?JSON.parse(last):null
-salt=box?.s||b64(bytes(16));key=await derive(pass,salt)
-if(sign){account={name:who,kind:f.elements.kind.value};await persist([])}
-else{let {rows,...meta}=await openBox(box,key);account=meta;db=rows;staff=[...new Set([account.name,...db.map(r=>r.pic)])]}
-user=account.kind==='Sales'?account.name:'';$('#entry').innerHTML='';document.body.classList.remove('locked');go(0)
-}catch(err){msg.textContent=sign?'Gagal menyimpan. Semak ruang pelayar.':'Semak kata laluan dan akses storan pelayar.'}finally{button.disabled=false}}
+let local=null
+try{local=localStorage.getItem('closy.v3.'+who.toLowerCase())}catch{}
+const email=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(who.toLowerCase()))),x=>x.toString(16).padStart(2,'0')).join('')+'@closy.example.com'
+let legacy
+if(sign&&local){
+ try{const box=JSON.parse(local);legacy=await openBox(box,await derive(pass,box.s))}
+ catch{return msg.textContent='Gunakan kata laluan asal untuk membawa rekod lama.'}
+ if(legacy.kind!==f.elements.kind.value)return msg.textContent='Pilih peranan asal.'
+}
+const creds={email,password:pass}
+session=sign?await post('/auth/v1/signup',{...creds,data:{name:legacy?.name||who,kind:f.elements.kind.value,invite:f.elements.invite.value.trim()}}):await post('/auth/v1/token?grant_type=password',creds)
+version=-1
+applyCloud(await sync())
+user=account.kind==='Sales'?account.name:''
+if(local){
+ try{
+ const box=JSON.parse(local)
+ legacy??=await openBox(box,await derive(pass,box.s))
+ if(legacy.kind!==account.kind||legacy.name!==account.name)throw Error()
+ const ids=new Set(db.map(x=>x.id))
+ const extra=legacy.rows.filter(x=>!ids.has(x.id))
+ if(extra.length)await persist(mergeReport(db,{...legacy,rows:extra},user))
+ }catch{alert('Rekod lama masih dalam cloud. Pemindahan belum lengkap. Semak salinan asal.')}
+}
+$('#entry').innerHTML='';document.body.classList.remove('locked');go(0);setTimeout(poll,6000)
+}catch(err){msg.textContent=err.message==='429'?'Terlalu banyak cubaan. Cuba lagi sebentar.':sign?'Semak kod jemputan, nama dan sambungan. Jika sudah daftar, log masuk.':'Semak nama, kata laluan dan internet. Akaun lama perlu daftar di peranti asal dahulu.'}finally{button.disabled=false}}
 }
 function validName(n){return typeof n==='string'&&/^[\p{L}\p{M}\d ._'-]{2,40}$/u.test(n)}
 // Catat tindakan sebenar semasa simpan. Tarikh janji susulan bukan bukti panggilan.
@@ -225,7 +274,7 @@ function drawReport(){
  box(80,1140,916,2,0,'#e3ebe7');label('Nilai tempahan',80,1183,28,ink,600)
  label('RM '+s.amount.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),995,1184,32,green,700,575,'right')
  label('Follow-up dikira apabila ditanda. Seorang prospek boleh dihubungi berkali-kali.',55,1260,24,mute,500,965)
- label(s.legacy?'Aktiviti sebelum fungsi laporan dipasang tidak dikira kecuali prospek baru.':'Sumber rekod dalam pelayar ini  •  Waktu Malaysia',55,1304,23,mute,500,965)
+ label(s.legacy?'Aktiviti sebelum fungsi laporan dipasang tidak dikira kecuali prospek baru.':'Sumber rekod dalam cloud  •  Waktu Malaysia',55,1304,23,mute,500,965)
  $('#reportText').textContent=s.leads+' prospek baru · '+s.calls+' follow-up · '+s.won+' tempahan'
 }
 function savePNG(){
@@ -238,7 +287,7 @@ function savePNG(){
 
 function guide(){transfer()}
 function transfer(){
-modal('Laporan pasukan',`<p>Rekod dalam pelayar ini · ${db.length} prospek</p>
+modal('Laporan pasukan',`<p>Rekod dalam cloud · ${db.length} prospek</p>
 <div class="event">${user?'Muat turun laporan dan hantar fail kepada owner.':'Import laporan setiap staff untuk kemas kini dashboard.'} Rekod baharu akan ditambah dan versi lama tidak akan menimpa versi terkini.</div>
 <form id="share"><label>Kata laluan fail<input type="password" minlength="8" required autocomplete="off" placeholder="Minimum 8 aksara"></label><small>Guna kata laluan fail yang berbeza daripada kata laluan akaun. Beri kepada penerima melalui saluran berasingan.</small>
 <button class="primary">Muat turun ${user?'laporan':'salinan'}</button><hr style="border:0;border-top:1px solid #ddd;width:100%">
