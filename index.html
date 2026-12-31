@@ -196,7 +196,7 @@ function reportRange(period,now=date()){
  const shift=n=>iso(new Date(+ref+n*86400000))
  const mon=-(ref.getUTCDay()+6)%7
  const month=n=>iso(new Date(Date.UTC(ref.getUTCFullYear(),ref.getUTCMonth()+n,1)))
- return ({week:[shift(mon),now],previous:[shift(mon-7),shift(mon-1)],month:[month(0),now],last:[month(-1),iso(new Date(Date.parse(month(0))-86400000))],seven:[shift(-6),now],thirty:[shift(-29),now]})[period]
+ return ({today:[now,now],week:[shift(mon),now],previous:[shift(mon-7),shift(mon-1)],month:[month(0),now],last:[month(-1),iso(new Date(Date.parse(month(0))-86400000))],seven:[shift(-6),now],thirty:[shift(-29),now]})[period]
 }
 function workStats(rows,start,end){
  const inside=d=>d>=start&&d<=end
@@ -286,13 +286,142 @@ function savePNG(){
 }
 
 function guide(){transfer()}
+
+function reportData(){
+ const [a,b]=reportRange($('#range').value),all=mine()
+ const records=all.filter(r=>r.created>=a&&r.created<=b||r.activity?.some(e=>e.day>=a&&e.day<=b)).sort((x,y)=>y.updated-x.updated)
+ const s=workStats(all,a,b),who=user||'Semua salesperson'
+ const rate=records.length?(100*s.won/records.length).toFixed(1)+'%':'—'
+ const stats=[['Prospek baharu',s.leads],['Follow-up',s.calls],['Berminat',s.hot],['Janji temu',s.meet],['Dah tempah',s.won],['Nilai jualan (RM)',s.amount],['Prospek aktif dalam tempoh',records.length],['Kadar penukaran',rate]]
+ const note='Kadar penukaran = tempahan ÷ prospek baharu atau dikemas kini dalam tempoh ini.'
+ return {a,b,who,records,s,stats,note,file:'Closy-'+who.replace(/\s+/g,'-')+'-'+a+'_'+b}
+}
+function downloadReport(blob,name){
+ const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download=name
+ document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),60000)
+}
+function pdfReport(d){
+ const {a,b,who,records,s,stats,note}=d
+ const chunks=[],pos=[0],pages=[],c=document.createElement('canvas')
+ c.width=1240;c.height=1754
+ const g=c.getContext('2d'),green='#007953',ink='#143c31',gray='#48655c'
+ let size=0
+ function add(v){const x=typeof v==='string'?enc.encode(v):v;chunks.push(x);size+=x.length}
+ function obj(n){pos[n]=size;add(n+' 0 obj\n')}
+ function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function txt(v,x,y,sz=23,color=ink,bold=false,w=1100){
+ g.font=(bold?'bold ':'')+sz+'px Arial';g.fillStyle=color
+ let t=String(v??'').replace(/\s+/g,' ').slice(0,300)
+ if(g.measureText(t).width>w){while(t&&g.measureText(t+'…').width>w)t=t.slice(0,-1);t+='…'}
+ g.fillText(t,x,y)
+ }
+ add('%PDF-1.4\n')
+ let offset=0
+ do{
+ const first=!pages.length,n=3+pages.length*3
+ pages.push(n+' 0 R')
+ box(0,0,1240,1754,'white');box(0,0,1240,172,ink)
+ txt('Closy   /   Hulubalang Catering',62,56,26,'#91e8c7',true)
+ txt('Laporan prestasi jualan',60,124,46,'white',true)
+ txt(who,60,228,29,ink,true,650);txt(a+'  hingga  '+b,812,228,24,gray)
+ let y=285
+ if(first){
+ stats.forEach(([label,val],i)=>{
+ const x=60+i%4*282,t=268+Math.floor(i/4)*126
+ box(x,t,270,114,'#edf7f2');txt(label,x+14,t+34,19,gray,false,245)
+ txt(i===5?val.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}):val,x+14,t+86,34,green,true,245)
+ })
+ txt(note,60,553,21,gray)
+ txt('Aktiviti harian',60,616,28,ink,true)
+ box(695,596,19,19,green);txt('Prospek baharu',725,614,21)
+ box(942,596,19,19,'#6090d8');txt('Follow-up',972,614,21)
+ const pts=[...s.points],step=1100/pts.length,max=Math.max(1,...pts.flatMap(([,p])=>[p.leads,p.calls]))
+ box(65,794,1100,2,'#cbdcd5')
+ pts.forEach(([day,p],i)=>{
+ const x=65+step*(i+.5),w=Math.min(50,step*.36)
+ ;[p.leads,p.calls].forEach((v,j)=>{let h=v/max*134;box(x+(j?1:-w-1),794-h,w,h,j?'#6090d8':green);if(v&&pts.length<=8)txt(v,x+(j?5:-w),788-h,18)})
+ txt(day.slice(-2),x-10,822,17,gray)
+ })
+ txt('Hari dalam bulan'+(s.legacy?'   •   Sesetengah rekod lama tiada sejarah aktiviti lengkap.':''),60,857,19,gray)
+ y=920
+ }
+ txt('Prospek dalam tempoh laporan   ('+records.length+')',60,y,28,ink,true)
+ y+=24;box(60,y,1120,54,green)
+ const xs=[73,365,573,808,993],widths=[278,198,220,173,175]
+ ;['Nama','Telefon','Salesperson','Status kini','Susulan'].forEach((v,i)=>txt(v,xs[i],y+35,21,'white',true,widths[i]))
+ y+=54
+ if(!records.length)txt('Tiada prospek dalam tempoh ini.',73,y+47,23,gray)
+ while(offset<records.length&&y+61<=1630){
+ const r=records[offset++]
+ if(offset%2)box(60,y,1120,61,'#f2f7f5')
+ ;[r.name,r.phone,r.pic,stages[r.stage],active(r)?r.due:'—'].forEach((v,i)=>txt(v,xs[i],y+39,21,ink,i===0,widths[i]))
+ y+=61
+ }
+ box(60,1660,1120,2,'#ccded6');txt('Sulit   •   Kegunaan dalaman sahaja',60,1706,21,gray)
+ txt('Halaman '+pages.length,1018,1706,21,gray)
+ const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.90).split(',')[1]),z=>z.charCodeAt(0))
+ obj(n);add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>\nendobj\n')
+ obj(n+1);add('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');add(jpg);add('\nendstream\nendobj\n')
+ const paint='q 595 0 0 842 0 0 cm /Im Do Q\n'
+ obj(n+2);add('<< /Length '+paint.length+' >>\nstream\n'+paint+'endstream\nendobj\n')
+ }while(offset<records.length)
+ obj(1);add('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n')
+ obj(2);add('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.join(' ')+'] >>\nendobj\n')
+ const start=size
+ add('xref\n0 '+pos.length+'\n0000000000 65535 f \n')
+ pos.slice(1).forEach(p=>add(String(p).padStart(10,'0')+' 00000 n \n'))
+ add('trailer\n<< /Size '+pos.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(chunks,{type:'application/pdf'})
+}
+
+function excelReport(d){
+ const {a,b,who,stats,records,s,note}=d
+ const sheets=[
+ ['Ringkasan',[37,85],[['Closy • Prestasi jualan','Hulubalang Catering'],['Salesperson',who],['Tempoh',a+' hingga '+b],...stats,['Pengiraan',note],['Skop','Status semasa untuk prospek baharu atau dikemas kini dalam tempoh.'],['Sejarah',s.legacy?'Sesetengah rekod lama tiada sejarah lengkap.':'Berdasarkan aktiviti yang direkodkan.']]],
+ ['Prospek',[28,21,25,18,16,16,20,22,16,14,18,60],[['Nama','WhatsApp','Salesperson','Status kini','Tarikh masuk','Susulan','Sumber','Dewan','Tarikh majlis','Tetamu','Nilai (RM)','Catatan'],...records.map(r=>[r.name,r.phone,r.pic,stages[r.stage],r.created,active(r)?r.due:'',r.source,r.venue,r.wedding,r.pax?+r.pax:'',r.value?+r.value:'',r.note])]],
+ ['Harian',[20,24,20],[['Tarikh','Prospek baharu','Follow-up'],...[...s.points].map(([day,p])=>[day,p.leads,p.calls])]]]
+ const ns='http://schemas.openxmlformats.org/',main=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',pkg=ns+'package/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const xml=v=>String(v??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').slice(0,32767).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ const files={
+ '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+mime+'worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+sheets.map(([name],i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'}
+ sheets.forEach(([,widths,rows],i)=>{
+ files['xl/worksheets/sheet'+(i+1)+'.xml']='<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((row,y)=>'<row r="'+(y+1)+'">'+row.map((v,x)=>'<c r="'+String.fromCharCode(65+x)+(y+1)+'" '+(typeof v==='number'&&Number.isFinite(v)?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData>'+(i?'<autoFilter ref="A1:'+String.fromCharCode(64+widths.length)+rows.length+'"/>':'')+'</worksheet>'
+ })
+ // ZIP stored entries, UTF-8 XML and CRC32
+ const u=n=>[n&255,n>>>8&255],l=n=>[...u(n),...u(n>>>16)],parts=[],directory=[]
+ let off=0
+ for(const [path,body] of Object.entries(files)){
+ const name=enc.encode(path),data=enc.encode(body)
+ let crc=-1
+ for(const b of data){crc^=b;for(let k=0;k<8;k++)crc=crc>>>1^((crc&1)?0xedb88320:0)}
+ const h=[...u(20),...u(0),...u(0),...u(0),...u(33),...l(~crc),...l(data.length),...l(data.length),...u(name.length),...u(0)]
+ const local=new Uint8Array([80,75,3,4,...h,...name])
+ parts.push(local,data);directory.push(80,75,1,2,...u(20),...h,...Array(10).fill(0),...l(off),...name)
+ off+=local.length+data.length
+ }
+ const n=Object.keys(files).length
+ return new Blob([...parts,new Uint8Array(directory),new Uint8Array([80,75,5,6,...l(0),...u(n),...u(n),...l(directory.length),...l(off),...u(0)])],{type:mime+'sheet'})
+}
+function exportFile(ext){
+ try{const d=reportData();downloadReport(ext==='pdf'?pdfReport(d):excelReport(d),d.file+'.'+ext)}
+ catch(e){notify('Gagal menjana laporan. Cuba tempoh lebih pendek.')}
+}
 function transfer(){
 modal('Laporan pasukan',`<p>Rekod dalam cloud · ${db.length} prospek</p>
-<div class="event">${user?'Muat turun laporan dan hantar fail kepada owner.':'Import laporan setiap staff untuk kemas kini dashboard.'} Rekod baharu akan ditambah dan versi lama tidak akan menimpa versi terkini.</div>
+<label>Tempoh laporan<select id="range"><option value="week">Minggu ini (Isnin hingga hari ini)</option><option value="today">Hari ini</option><option value="previous">Minggu lepas</option><option value="month">Bulan ini hingga hari ini</option><option value="last">Bulan lepas</option><option value="seven">7 hari terakhir</option><option value="thirty">30 hari terakhir</option></select></label>
+<div class="stack" style="margin:14px 0">
+<button class="primary" onclick="exportFile('pdf')">Muat turun PDF</button>
+<button onclick="exportFile('xlsx')">Muat turun Excel (.xlsx)</button>
+${user?'<button onclick="reportPanel()">Ringkasan gambar (PNG)</button>':''}</div>
+<p>PDF dan Excel mengandungi nama dan telefon prospek baharu atau dikemas kini dalam tempoh ini. Kongsi dengan pihak yang dibenarkan sahaja.</p>
+<details><summary>Backup dan pemulihan (.closy)</summary><div class="hint">Fail berkunci ini hanya boleh dibuka melalui Closy.</div>
 <form id="share"><label>Kata laluan fail<input type="password" minlength="8" required autocomplete="off" placeholder="Minimum 8 aksara"></label><small>Guna kata laluan fail yang berbeza daripada kata laluan akaun. Beri kepada penerima melalui saluran berasingan.</small>
-<button class="primary">Muat turun ${user?'laporan':'salinan'}</button><hr style="border:0;border-top:1px solid #ddd;width:100%">
+<button class="primary">Muat turun backup (.closy)</button><hr style="border:0;border-top:1px solid #ddd;width:100%">
 <label>Pilih fail laporan atau salinan<input type="file" accept=".closy,.json"></label>
-<button value="import">Import fail</button><div id="result" role="status"></div></form>`)
+<button value="import">Import fail</button><div id="result" role="status"></div></form></details>`)
 $('#share').onsubmit=async e=>{e.preventDefault();let b=e.submitter,f=e.target,pass=f.querySelector('[type=password]').value,file=f.querySelector('[type=file]').files[0],msg=$('#result');msg.textContent='Sedang diproses…';b.disabled=true
 try{if(b.value==='import'){
 if(!file||file.size>12000000)return msg.textContent='Pilih fail Closy di bawah 12 MB.'
