@@ -95,7 +95,7 @@ f.oninvalid=e=>{let det=e.target.closest('details');if(det)det.open=true},f.addE
 f.onsubmit=async e=>{e.preventDefault();let t=Object.fromEntries(new FormData(f)),err=$('#err');t.name=t.name.trim();if(!t.name||!/^\+?[0-9 ()-]+$/.test(t.phone)||!/^\d{9,15}$/.test(norm(t.phone)))return err.textContent='Semak nama dan nombor telefon.';if(db.some(x=>x.id!==id&&norm(x.phone)===norm(t.phone)))return err.textContent='Nombor ini sudah direkodkan. Semak dengan owner.';
 let rec={...r,...t,id:id??(crypto.getRandomValues(new Uint32Array(2)).reduce((a,b)=>a*1048576+(b%1048576),0)||1),updated:Date.now(),created:r.created||today,stage:stages.indexOf(t.stage),log:[new Date().toLocaleString('ms-MY')+' · '+(account.name)+' · '+(prev?stages[r.stage]+' → ':'')+t.stage+' · '+t.pic+(t.due?' · Follow-up '+fmt(t.due):'')+' · '+t.note,...r.log]}
 if(user)trackWork(prev,rec,!!$('#contacted')?.checked,date())
-$('#save').disabled=true;try{await persist(prev?db.map(x=>x.id===id?rec:x):[rec,...db])}catch(e){$('#save').disabled=false;err.textContent=e.message.startsWith('Rekod berubah')?e.message:'Gagal simpan. Semak internet atau log masuk semula.';return}dlg.close();if(!prev)go(0);else render();$('#toast').textContent=rec.name+' · '+t.stage+(t.due?' · Hubungi '+fmt(t.due):'');setTimeout(()=>$('#toast').textContent='',2400)}}
+$('#save').disabled=true;try{await persist(prev?db.map(x=>x.id===id?rec:x):[rec,...db])}catch(e){$('#save').disabled=false;err.textContent=e.message.startsWith('Rekod berubah')?e.message:'Gagal simpan. Semak internet atau log masuk semula. ('+( /^\d{3}/.test(e.message)?e.message:e.name)+')';return}dlg.close();if(!prev)go(0);else render();$('#toast').textContent=rec.name+' · '+t.stage+(t.due?' · Hubungi '+fmt(t.due):'');setTimeout(()=>$('#toast').textContent='',2400)}}
 let account,db=[],staff=[]
 const bytes=n=>crypto.getRandomValues(new Uint8Array(n)),enc=new TextEncoder(),dec=new TextDecoder()
 function b64(buf){let s='';for(let x of new Uint8Array(buf))s+=String.fromCharCode(x);return btoa(s)}
@@ -110,7 +110,7 @@ let session,refreshing,version=-1,saving=false,offline=false
 async function post(path,data,token){
  const res=await fetch(endpoint+path,{method:'POST',headers:{apikey:pub,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)})
  const value=await res.json()
- if(!res.ok)throw Error(value?.message==='Conflict'?'Rekod berubah di peranti lain. Tutup borang dan buka semula selepas sync.':String(res.status))
+ if(!res.ok)throw Error(value?.message==='Conflict'?'Rekod berubah di peranti lain. Tutup borang dan buka semula selepas sync.':String(res.status)+' '+(value?.code||''))
  return value
 }
 async function sync(changes=[]){
@@ -135,12 +135,12 @@ async function persist(rows){
 }
 async function poll(){
  try{
- if(document.hidden||dlg.open||saving)return
+ if(dlg.open||saving)return
  const start=version,data=await sync()
  if(offline){notify('Sambungan pulih');offline=false}
  if(data&&start===version&&!dlg.open&&!saving){applyCloud(data);render()}
  }catch(e){if(!offline)notify('Sync gagal. Semak internet atau log masuk semula.');offline=true}
- finally{setTimeout(poll,6000)}
+ finally{setTimeout(poll,document.hidden?20000:6000)}
 }
 function login(sign=false){
 document.body.classList.add('locked')
